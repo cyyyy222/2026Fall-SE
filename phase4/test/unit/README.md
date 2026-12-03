@@ -88,6 +88,14 @@ Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
+同时回归了原有后端测试：
+
+```text
+mvn -B test
+Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
 JaCoCo 对 `DomainRules` 的统计：
 
 | 指标 | 覆盖/总数 | 覆盖率 |

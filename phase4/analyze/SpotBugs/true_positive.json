@@ -1,0 +1,30 @@
+[
+  {
+    "id": "SB-03",
+    "tool": "SpotBugs 4.10.5.0 + FindSecBugs 1.14.0",
+    "CWE": "CWE-561",
+    "name": "Private method is never called",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/GovernanceUseCases.java",
+    "Line": "516",
+    "At": "private RestrictionEntity restrict(... 6 args) { return restrict(..., null, null); }",
+    "status": "TP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "verification": "全类搜索 restrict( 调用点，实际调用均为 8 参数重载；6 参数包装方法没有调用者。",
+    "fix_suggestion": "删除死代码，或补上预期调用点并增加测试。"
+  },
+  {
+    "id": "SB-04",
+    "tool": "SpotBugs 4.10.5.0 + FindSecBugs 1.14.0",
+    "CWE": "CWE-1068",
+    "name": "Unread field",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/ReportingUseCases.java",
+    "Line": "22, 29",
+    "At": "private final DurableWorkflows workflows; this.workflows = workflows;",
+    "status": "TP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "verification": "字段只在构造器赋值，类中没有读取；属于未使用依赖/遗留代码。",
+    "fix_suggestion": "删除字段和构造参数，或确认是否有遗漏调用后补上。"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "id": "LLM-04",
+    "tool": "DeepSeek V4.1 Flash 1017",
+    "CWE": "CWE-476",
+    "name": "Possible null pointer in ControlledFiles.imageType",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/ControlledFiles.java",
+    "Line": "35",
+    "At": "if (bytes.length > 5_000_000)",
+    "status": "FP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "reason": "Requests.PosterUpload.bytes 标注 @NotNull，Controller 从 MultipartFile.getBytes() 取得；HTTP 入口不会传 null。",
+    "category": "上层/API 校验保证"
+  },
+  {
+    "id": "LLM-05",
+    "tool": "DeepSeek V4.1 Flash 1017",
+    "CWE": "CWE-20",
+    "name": "Possible StringIndexOutOfBoundsException in mask",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/IdentityUseCases.java",
+    "Line": "478-480",
+    "At": "phone.substring(0, 3) + \"****\" + phone.substring(7)",
+    "status": "FP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "reason": "手机号请求字段使用 @Pattern(regexp=\"[0-9]{11}\")，正常绑定/注册路径保证 11 位；对内部脏数据才会越界。",
+    "category": "输入校验保证"
+  }
+]

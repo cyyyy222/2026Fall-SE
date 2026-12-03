@@ -1,0 +1,44 @@
+[
+  {
+    "id": "LLM-01",
+    "tool": "DeepSeek V4.1 Flash 1017",
+    "CWE": "CWE-840",
+    "name": "Self-registered account incorrectly forced to change password",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/IdentityUseCases.java",
+    "Line": "190",
+    "At": "new UserEntity(..., true, true, null, ...)",
+    "status": "TP",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "verification": "register() 对自助注册的 PARTICIPANT/ORGANIZER 写入 mustChangePassword=true；登录后 identity() 返回 ForcePasswordUser。AUTH-03 只要求注册不自动登录，没有要求自注册用户强制改密。",
+    "fix_suggestion": "仅管理员创建/临时密码重置时设置 mustChangePassword=true；自注册设置为 false。"
+  },
+  {
+    "id": "LLM-02",
+    "tool": "DeepSeek V4.1 Flash 1017",
+    "CWE": "CWE-459",
+    "name": "Old poster file is left behind after replace/remove",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/FileUseCases.java",
+    "Line": "42-57, 86-98",
+    "At": "files.store(...) / posterFileId = null",
+    "status": "TP",
+    "severity": "LOW",
+    "confidence": "MEDIUM",
+    "verification": "replacePoster() 写入新文件并修改 posterFileId，但没有删除旧 posterFileId 对应文件；removePoster() 只置空，也没有调用 ControlledFiles.delete()。",
+    "fix_suggestion": "在事务提交后清理旧文件；如果旧文件需要保留，应在设计文档中明确保留策略。"
+  },
+  {
+    "id": "LLM-03",
+    "tool": "DeepSeek V4.1 Flash 1017",
+    "CWE": "CWE-117",
+    "name": "Local recovery SMS log does not sanitize phone/password",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/LocalSmsDelivery.java",
+    "Line": "30-36",
+    "At": "LOG.info(... phone, username.replace(...), password, requestId)",
+    "status": "TP",
+    "severity": "LOW",
+    "confidence": "MEDIUM",
+    "verification": "username 进行了 CRLF 转义，但 phone 和 admin 提供的 initialPassword 原样进入日志。临时密码含换行时可污染本地日志行。",
+    "fix_suggestion": "对所有不可信日志字段统一做 CR/LF 转义，或使用结构化日志参数并过滤控制字符。"
+  }
+]

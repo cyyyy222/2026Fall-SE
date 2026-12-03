@@ -1,0 +1,44 @@
+[
+  {
+    "id": "SB-01",
+    "tool": "SpotBugs 4.10.5.0 + FindSecBugs 1.14.0",
+    "CWE": "CWE-476",
+    "name": "Possible null pointer dereference",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/ControlledFiles.java",
+    "Line": "70",
+    "At": "Files.createDirectories(destination.getParent())",
+    "status": "FP",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "reason": "storageKey 由正则限制为 poster|export/UUID，destination = root.resolve(key).normalize() 必有父目录；控制器也不会传入任意 key。",
+    "category": "受控输入/工具缺少路径约束推理"
+  },
+  {
+    "id": "SB-02",
+    "tool": "SpotBugs 4.10.5.0 + FindSecBugs 1.14.0",
+    "CWE": "CWE-476",
+    "name": "Possible null pointer dereference",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/impl/SystemStatusServiceImpl.java",
+    "Line": "34",
+    "At": "r.getConnectionFactory().getConnection()",
+    "status": "FP",
+    "severity": "MEDIUM",
+    "confidence": "HIGH",
+    "reason": "r 来自 Spring 容器中的 StringRedisTemplate，初始化后 getConnectionFactory() 非空；Null 情况由 Spring 配置错误处理。",
+    "category": "框架保证/DI 误报"
+  },
+  {
+    "id": "SB-05",
+    "tool": "SpotBugs 4.10.5.0 + FindSecBugs 1.14.0",
+    "CWE": "CWE-117",
+    "name": "CRLF injection in logs",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/PhoneCodeUseCases.java",
+    "Line": "109",
+    "At": "LOG.info(\"[LOCAL_PHONE_CODE] phone={} ... code={}\", r.phone(), ..., code);",
+    "status": "FP",
+    "severity": "LOW",
+    "confidence": "MEDIUM",
+    "reason": "phone 由 Requests 的 \\d{11} 约束，role/purpose 是枚举，code 是系统生成的 6 位数字；没有客户端换行输入进入该日志。",
+    "category": "受控输入/工具缺少字段校验推理"
+  }
+]

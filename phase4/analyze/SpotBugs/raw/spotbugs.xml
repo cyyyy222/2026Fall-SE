@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<BugCollection version='4.10.5' threshold='low' effort='max'><Error></Error><Project><SrcDir>D:\2026Fall-SE\phase3\code\backend\src\main\java</SrcDir><SrcDir>D:\2026Fall-SE\phase3\code\backend\target\generated-sources\annotations</SrcDir><SrcDir>D:\2026Fall-SE\phase3\code\backend\src\test\java</SrcDir></Project></BugCollection>

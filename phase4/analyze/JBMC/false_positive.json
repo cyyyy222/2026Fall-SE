@@ -1,0 +1,30 @@
+[
+  {
+    "id": "JBMC-04",
+    "tool": "JBMC 6.11.0",
+    "CWE": "CWE-703",
+    "name": "False counterexample before core-models/harness preconditions were fixed",
+    "File": "phase4/analyze/JBMC/harness/formal/DomainRulesHarness.java",
+    "Line": "16-18",
+    "At": "checkPayDeadline assertion failure on first run",
+    "status": "FP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "reason": "首次运行未正确加载 core-models，且正常性入口没有排除 Long.MAX_VALUE 附近的溢出输入；修正工具路径和 harness 前置条件后 PASS。不是业务代码缺陷。",
+    "category": "工具模型/验证前置条件"
+  },
+  {
+    "id": "JBMC-05",
+    "tool": "JBMC 6.11.0",
+    "CWE": "CWE-703",
+    "name": "False counterexample for checkin window before core-models were loaded",
+    "File": "phase4/analyze/JBMC/harness/formal/DomainRulesHarness.java",
+    "Line": "65-73",
+    "At": "checkCheckinWindow assertion failure on first run",
+    "status": "FP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "reason": "首次运行缺少 core-models，Math.subtractExact 被 stub，导致窗口开启时间计算错误；加载 core-models 后 PASS。",
+    "category": "工具模型/缺少 Java 核心模型"
+  }
+]

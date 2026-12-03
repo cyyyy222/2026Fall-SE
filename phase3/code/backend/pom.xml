@@ -18,4 +18,39 @@
     <dependency><groupId>org.springframework.security</groupId><artifactId>spring-security-test</artifactId><scope>test</scope></dependency>
   </dependencies>
   <build><plugins><plugin><groupId>org.springframework.boot</groupId><artifactId>spring-boot-maven-plugin</artifactId></plugin></plugins></build>
+  <profiles>
+    <profile>
+      <id>analysis</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>com.github.spotbugs</groupId>
+            <artifactId>spotbugs-maven-plugin</artifactId>
+            <version>4.10.5.0</version>
+            <dependencies>
+              <dependency>
+                <groupId>com.h3xstream.findsecbugs</groupId>
+                <artifactId>findsecbugs-plugin</artifactId>
+                <version>1.14.0</version>
+              </dependency>
+            </dependencies>
+            <configuration>
+              <effort>Max</effort>
+              <threshold>Low</threshold>
+              <maxRank>20</maxRank>
+              <onlyAnalyze>com.campus.ticketing.-</onlyAnalyze>
+              <includeTests>false</includeTests>
+              <failOnError>false</failOnError>
+              <xmlOutput>true</xmlOutput>
+              <htmlOutput>true</htmlOutput>
+              <outputDirectory>${project.build.directory}/spotbugs</outputDirectory>
+              <xmlOutputDirectory>${project.build.directory}/spotbugs</xmlOutputDirectory>
+              <spotbugsXmlOutputDirectory>${project.build.directory}/spotbugs</spotbugsXmlOutputDirectory>
+              <maxHeap>1024</maxHeap>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>

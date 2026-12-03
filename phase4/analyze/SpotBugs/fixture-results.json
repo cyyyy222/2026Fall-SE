@@ -1,0 +1,95 @@
+{
+  "tool": "SpotBugs 4.10.5.0 + FindSecBugs 1.14.0",
+  "target": "phase4/analysis-fixtures/src/main/java/fixtures/PlantedDefects.java",
+  "total_reports": 15,
+  "planted_defects": [
+    {
+      "id": "P-01",
+      "name": "NULL Pointer Dereference",
+      "method": "nullDereference",
+      "detected": true,
+      "rules": ["NP_ALWAYS_NULL", "NP_LOAD_OF_KNOWN_NULL_VALUE"]
+    },
+    {
+      "id": "P-02",
+      "name": "Uninitialized Field Dereference",
+      "method": "uninitializedFieldDereference",
+      "detected": true,
+      "rules": ["NP_UNWRITTEN_FIELD", "UWF_UNWRITTEN_FIELD"]
+    },
+    {
+      "id": "P-03",
+      "name": "Resource Leak",
+      "method": "resourceLeak",
+      "detected": true,
+      "rules": ["OS_OPEN_STREAM"]
+    },
+    {
+      "id": "P-04",
+      "name": "Double Close",
+      "method": "doubleClose",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "id": "P-05",
+      "name": "Path Traversal",
+      "method": "pathTraversal",
+      "detected": true,
+      "rules": ["PATH_TRAVERSAL_IN", "DMI_HARDCODED_ABSOLUTE_FILENAME"]
+    },
+    {
+      "id": "P-06",
+      "name": "SQL Injection",
+      "method": "sqlInjection",
+      "detected": true,
+      "rules": [
+        "SQL_INJECTION_JDBC",
+        "SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE",
+        "OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE"
+      ]
+    },
+    {
+      "id": "P-07",
+      "name": "Command Injection",
+      "method": "commandInjection",
+      "detected": true,
+      "rules": ["COMMAND_INJECTION"]
+    },
+    {
+      "id": "P-08",
+      "name": "Weak Random",
+      "method": "weakRandomToken",
+      "detected": true,
+      "rules": ["PREDICTABLE_RANDOM", "DMI_RANDOM_USED_ONLY_ONCE"]
+    },
+    {
+      "id": "P-09",
+      "name": "Insecure Deserialization",
+      "method": "insecureDeserialization",
+      "detected": true,
+      "rules": ["OBJECT_DESERIALIZATION"]
+    },
+    {
+      "id": "P-10",
+      "name": "Log CRLF Injection",
+      "method": "logInjection",
+      "detected": true,
+      "rules": ["CRLF_INJECTION_LOGS"]
+    },
+    {
+      "id": "P-11",
+      "name": "Hardcoded Password",
+      "method": "hardcodedPassword",
+      "detected": false,
+      "rules": []
+    },
+    {
+      "id": "P-12",
+      "name": "Check-Then-Act Race",
+      "method": "raceCondition",
+      "detected": false,
+      "rules": []
+    }
+  ]
+}

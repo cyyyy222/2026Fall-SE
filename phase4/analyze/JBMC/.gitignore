@@ -1,0 +1,4 @@
+classes/
+tools/
+raw/*.txt
+!raw/summary.txt

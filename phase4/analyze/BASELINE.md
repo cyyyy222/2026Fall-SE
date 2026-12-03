@@ -85,6 +85,19 @@ git switch -c exp4-analysis exp4-analysis-baseline
 git diff exp4-analysis-baseline^{commit}..HEAD -- phase3/code
 ```
 
+## v2 分析基线
+
+在 v1 代码快照之后，新增了以下分析工作并建立 `exp4-analysis-baseline-v2`：
+
+- `phase4/analysis-fixtures`：12 类主动植入缺陷及检测结果；
+- SpotBugs `analysis` profile 与原始报告；
+- LLM 审查 prompt、原始输出、TP/FP 记录；
+- JBMC 模型、harness、安装/运行脚本和验证结果；
+- 三种工具的 TP/FP 对比与能力分析；
+- `phase4/test/TESTING-PLAN.md` 软件测试规划。
+
+v1 的代码 commit `c9de2c9` 保持不变；v2 只增加分析与测试规划材料，不修改业务源码，也不进行缺陷修复。
+
 ## 维护规则
 
 1. 分析期间不要修改被分析的源码；三种工具必须使用同一基线。

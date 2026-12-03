@@ -1,0 +1,8 @@
+﻿PASS checkPayDeadline
+PASS checkPromotionDeadline
+PASS checkOverlapsSymmetric
+PASS checkCheckinClose
+PASS checkCheckinWindow
+FAIL checkPayDeadlineOverflow (counterexample in D:\2026Fall-SE\phase4\analyze\JBMC\raw\checkPayDeadlineOverflow.txt)
+FAIL checkPromotionDeadlineOverflow (counterexample in D:\2026Fall-SE\phase4\analyze\JBMC\raw\checkPromotionDeadlineOverflow.txt)
+FAIL checkCheckinOpenOverflow (counterexample in D:\2026Fall-SE\phase4\analyze\JBMC\raw\checkCheckinOpenOverflow.txt)

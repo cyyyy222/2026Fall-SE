@@ -1,0 +1,358 @@
+<?xml version="1.0" encoding="utf-8"?>
+<BugCollection sequence='0' release='' analysisTimestamp='1796281933688' version='4.10.5' timestamp='1796281933688'><Project projectName='analysis-fixtures'><Jar>D:\2026Fall-SE\phase4\analysis-fixtures\target\classes</Jar><AuxClasspathEntry>D:\maven\apache-maven-3.9.4-bin\apache-maven-3.9.4\mvn_repo\org\slf4j\slf4j-api\2.0.20\slf4j-api-2.0.20.jar</AuxClasspathEntry><Plugin id='com.h3xstream.findsecbugs' enabled='true'></Plugin><SrcDir>D:\2026Fall-SE\phase4\analysis-fixtures\src\main\java</SrcDir><SrcDir>D:\2026Fall-SE\phase4\analysis-fixtures\target\generated-sources\annotations</SrcDir><WrkDir>D:\2026Fall-SE\phase4\analysis-fixtures\target</WrkDir></Project><BugInstance instanceOccurrenceNum='0' instanceHash='eee6a35bf1bbf9351cb5c0e8519578e2' cweid='78' rank='12' abbrev='SECCI' category='SECURITY' priority='2' type='COMMAND_INJECTION' instanceOccurrenceMax='0'><ShortMessage>Potential Command Injection</ShortMessage><LongMessage>This usage of java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process; can be vulnerable to Command Injection</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Ljava/lang/String;)Ljava/lang/Process;' name='commandInjection' primary='true'><SourceLine endBytecode='64' classname='fixtures.PlantedDefects' start='69' end='69' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.commandInjection(String)</Message></Method><SourceLine endBytecode='9' classname='fixtures.PlantedDefects' start='69' end='69' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='9' primary='true'><Message>At PlantedDefects.java:[line 69]</Message></SourceLine><String role='Sink method' value='java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process;'><Message>Sink method java/lang/Runtime.exec(Ljava/lang/String;)Ljava/lang/Process;</Message></String><String role='Sink parameter' value='0'><Message>Sink parameter 0</Message></String></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='4b7bc63078cf161e64a62926d1502269' cweid='117' rank='15' abbrev='SECCRLFLOG' category='SECURITY' priority='3' type='CRLF_INJECTION_LOGS' instanceOccurrenceMax='0'><ShortMessage>Potential CRLF Injection for logs</ShortMessage><LongMessage>This use of org/slf4j/Logger.info(Ljava/lang/String;)V might be used to include CRLF characters into log messages</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Lorg/slf4j/Logger;Ljava/lang/String;)V' name='logInjection' primary='true'><SourceLine endBytecode='78' classname='fixtures.PlantedDefects' start='86' end='87' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.logInjection(Logger, String)</Message></Method><SourceLine endBytecode='7' classname='fixtures.PlantedDefects' start='86' end='86' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='7' primary='true'><Message>At PlantedDefects.java:[line 86]</Message></SourceLine><String role='Sink method' value='org/slf4j/Logger.info(Ljava/lang/String;)V'><Message>Sink method org/slf4j/Logger.info(Ljava/lang/String;)V</Message></String><String role='Sink parameter' value='0'><Message>Sink parameter 0</Message></String></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='99cb59e827962027821b95d8c518a497' cweid='440' rank='17' abbrev='DMI' category='STYLE' priority='2' type='DMI_HARDCODED_ABSOLUTE_FILENAME' instanceOccurrenceMax='0'><ShortMessage>Code contains a hard coded reference to an absolute pathname</ShortMessage><LongMessage>Hard coded reference to an absolute pathname in fixtures.PlantedDefects.pathTraversal(String)</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Ljava/lang/String;)Ljava/lang/String;' name='pathTraversal' primary='true'><SourceLine endBytecode='14' classname='fixtures.PlantedDefects' start='55' end='57' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.pathTraversal(String)</Message></Method><String role='FILE_NAME' value='/srv/ticketing/files'><Message>File name /srv/ticketing/files</Message></String><SourceLine endBytecode='6' classname='fixtures.PlantedDefects' start='55' end='55' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='6' primary='true'><Message>At PlantedDefects.java:[line 55]</Message></SourceLine></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='9044434ebc91822e5bf01d8970286d54' cweid='440' rank='14' abbrev='DMI' category='BAD_PRACTICE' priority='1' type='DMI_RANDOM_USED_ONLY_ONCE' instanceOccurrenceMax='0'><ShortMessage>Random object created and used only once</ShortMessage><LongMessage>Random object created and used only once in fixtures.PlantedDefects.weakRandomToken()</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='()I' name='weakRandomToken' primary='true'><SourceLine endBytecode='54' classname='fixtures.PlantedDefects' start='74' end='74' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.weakRandomToken()</Message></Method><Method isStatic='false' role='METHOD_CALLED' classname='java.util.Random' signature='(I)I' name='nextInt'><SourceLine endBytecode='212' classname='java.util.Random' start='321' end='333' sourcepath='java/util/Random.java' sourcefile='Random.java' startBytecode='0'></SourceLine><Message>Called method java.util.Random.nextInt(int)</Message></Method><SourceLine endBytecode='9' classname='fixtures.PlantedDefects' start='74' end='74' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='9' primary='true'><Message>At PlantedDefects.java:[line 74]</Message></SourceLine></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='1db6a4d43839d347046f79ff513a88a2' cweid='476' rank='5' abbrev='NP' category='CORRECTNESS' priority='1' type='NP_ALWAYS_NULL' instanceOccurrenceMax='0'><ShortMessage>Null pointer dereference</ShortMessage><LongMessage>Null pointer dereference of value in fixtures.PlantedDefects.nullDereference()</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='()I' name='nullDereference' primary='true'><SourceLine endBytecode='62' classname='fixtures.PlantedDefects' start='31' end='32' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.nullDereference()</Message></Method><LocalVariable role='LOCAL_VARIABLE_VALUE_OF' pc='2' name='value' register='1'><Message>Value loaded from value</Message></LocalVariable><SourceLine role='SOURCE_LINE_DEREF' endBytecode='3' classname='fixtures.PlantedDefects' start='32' end='32' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='3' primary='true'><Message>Dereferenced at PlantedDefects.java:[line 32]</Message></SourceLine></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='34dc61772435505e6163065514e8ad42' cweid='476' rank='19' abbrev='NP' category='STYLE' priority='3' type='NP_LOAD_OF_KNOWN_NULL_VALUE' instanceOccurrenceMax='0'><ShortMessage>Load of known null value</ShortMessage><LongMessage>Load of known null value in fixtures.PlantedDefects.nullDereference()</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='()I' name='nullDereference' primary='true'><SourceLine endBytecode='4' classname='fixtures.PlantedDefects' start='31' end='32' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.nullDereference()</Message></Method><LocalVariable role='LOCAL_VARIABLE_VALUE_OF' pc='2' name='value' register='1'><Message>Value loaded from value</Message></LocalVariable><SourceLine endBytecode='2' classname='fixtures.PlantedDefects' start='32' end='32' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='2' primary='true'><Message>At PlantedDefects.java:[line 32]</Message></SourceLine></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='191f2800206abe99fbb9de802f4a8098' cweid='457' rank='8' abbrev='NP' category='CORRECTNESS' priority='2' type='NP_UNWRITTEN_FIELD' instanceOccurrenceMax='0'><ShortMessage>Read of unwritten field</ShortMessage><LongMessage>Read of unwritten field uninitialized in fixtures.PlantedDefects.uninitializedFieldDereference()</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='()I' name='uninitializedFieldDereference' primary='true'><SourceLine endBytecode='49' classname='fixtures.PlantedDefects' start='37' end='37' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.uninitializedFieldDereference()</Message></Method><Field isStatic='false' classname='fixtures.PlantedDefects' signature='Ljava/lang/String;' name='uninitialized' primary='true'><SourceLine classname='fixtures.PlantedDefects' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>In PlantedDefects.java</Message></SourceLine><Message>Field fixtures.PlantedDefects.uninitialized</Message></Field><SourceLine endBytecode='4' classname='fixtures.PlantedDefects' start='37' end='37' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='4' primary='true'><Message>At PlantedDefects.java:[line 37]</Message></SourceLine></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='334a869b134a757d12ce3b1be157055e' cweid='502' rank='10' abbrev='SECOBDES' category='SECURITY' priority='1' type='OBJECT_DESERIALIZATION' instanceOccurrenceMax='0'><ShortMessage>Object deserialization is used in {1}</ShortMessage><LongMessage>Object deserialization is used in fixtures.PlantedDefects.insecureDeserialization(InputStream)</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Ljava/io/InputStream;)Ljava/lang/Object;' name='insecureDeserialization' primary='true'><SourceLine endBytecode='181' classname='fixtures.PlantedDefects' start='79' end='79' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.insecureDeserialization(InputStream)</Message></Method><SourceLine endBytecode='10' classname='fixtures.PlantedDefects' start='80' end='80' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='10' primary='true'><Message>At PlantedDefects.java:[line 80]</Message></SourceLine></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='23765d047357a222e851381d93ef427e' rank='20' abbrev='OBL' category='EXPERIMENTAL' priority='2' type='OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE' instanceOccurrenceMax='0'><ShortMessage>Method may fail to clean up stream or resource on checked exception</ShortMessage><LongMessage>fixtures.PlantedDefects.sqlInjection(Connection, String) may fail to clean up java.sql.Statement on checked exception</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Ljava/sql/Connection;Ljava/lang/String;)Ljava/sql/ResultSet;' name='sqlInjection' primary='true'><SourceLine endBytecode='95' classname='fixtures.PlantedDefects' start='62' end='63' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.sqlInjection(Connection, String)</Message></Method><Class role='CLASS_REFTYPE' classname='java.sql.Statement'><SourceLine classname='java.sql.Statement' start='1096' end='1647' sourcepath='java/sql/Statement.java' sourcefile='Statement.java'><Message>At Statement.java:[lines 1096-1647]</Message></SourceLine><Message>Reference type java.sql.Statement</Message></Class><Int role='INT_OBLIGATIONS_REMAINING' value='1'><Message>1 instances of obligation remaining</Message></Int><SourceLine role='SOURCE_LINE_OBLIGATION_CREATED' endBytecode='1' classname='fixtures.PlantedDefects' start='62' end='62' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='1' primary='true'><Message>Obligation to clean up resource created at PlantedDefects.java:[line 62] is not discharged</Message></SourceLine><SourceLine role='SOURCE_LINE_PATH_CONTINUES' endBytecode='7' classname='fixtures.PlantedDefects' start='63' end='63' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='7'><Message>Path continues at PlantedDefects.java:[line 63]</Message></SourceLine><String role='STRING_REMAINING_OBLIGATIONS' value='{Statement x 1}'><Message>Remaining obligations: {Statement x 1}</Message></String></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='ed05774be10606d9932f9bb0bdc0e426' cweid='459' rank='16' abbrev='OS' category='BAD_PRACTICE' priority='2' type='OS_OPEN_STREAM' instanceOccurrenceMax='0'><ShortMessage>Method may fail to close stream</ShortMessage><LongMessage>fixtures.PlantedDefects.resourceLeak(Path) may fail to close stream</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Ljava/nio/file/Path;)I' name='resourceLeak' primary='true'><SourceLine endBytecode='7' classname='fixtures.PlantedDefects' start='42' end='43' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.resourceLeak(Path)</Message></Method><Type role='TYPE_CLOSEIT' descriptor='Ljava/io/InputStream;'><SourceLine classname='java.io.InputStream' start='61' end='786' sourcepath='java/io/InputStream.java' sourcefile='InputStream.java'><Message>At InputStream.java:[lines 61-786]</Message></SourceLine><Message>Need to close java.io.InputStream </Message></Type><SourceLine endBytecode='5' classname='fixtures.PlantedDefects' start='42' end='42' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='5' primary='true'><Message>At PlantedDefects.java:[line 42]</Message></SourceLine></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='2118a2860c99089178ddde43e39959e6' cweid='22' rank='12' abbrev='SECPTI' category='SECURITY' priority='2' type='PATH_TRAVERSAL_IN' instanceOccurrenceMax='0'><ShortMessage>Potential Path Traversal (file read)</ShortMessage><LongMessage>This API (java/io/File.&lt;init&gt;(Ljava/io/File;Ljava/lang/String;)V) reads a file whose location might be specified by user input</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Ljava/lang/String;)Ljava/lang/String;' name='pathTraversal' primary='true'><SourceLine endBytecode='107' classname='fixtures.PlantedDefects' start='55' end='57' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.pathTraversal(String)</Message></Method><SourceLine endBytecode='16' classname='fixtures.PlantedDefects' start='56' end='56' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='16' primary='true'><Message>At PlantedDefects.java:[line 56]</Message></SourceLine><String role='Sink method' value='java/io/File.&lt;init&gt;(Ljava/io/File;Ljava/lang/String;)V'><Message>Sink method java/io/File.&lt;init&gt;(Ljava/io/File;Ljava/lang/String;)V</Message></String><String role='Sink parameter' value='0'><Message>Sink parameter 0</Message></String><String role='Unknown source' value='fixtures/PlantedDefects.pathTraversal(Ljava/lang/String;)Ljava/lang/String; parameter 0'><Message>Unknown source fixtures/PlantedDefects.pathTraversal(Ljava/lang/String;)Ljava/lang/String; parameter 0</Message></String><String role='Method usage' value='not detected'><Message>Method usage not detected</Message></String></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='76859dcc063a24224f4c01b9801def15' cweid='330' rank='12' abbrev='SECPR' category='SECURITY' priority='2' type='PREDICTABLE_RANDOM' instanceOccurrenceMax='0'><ShortMessage>Predictable pseudorandom number generator</ShortMessage><LongMessage>This random generator (java.util.Random) is predictable</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='()I' name='weakRandomToken' primary='true'><SourceLine endBytecode='54' classname='fixtures.PlantedDefects' start='74' end='74' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.weakRandomToken()</Message></Method><SourceLine endBytecode='4' classname='fixtures.PlantedDefects' start='74' end='74' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='4' primary='true'><Message>At PlantedDefects.java:[line 74]</Message></SourceLine><String value='java.util.Random'><Message>Value java.util.Random</Message></String></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='8e5b6fadf659e24cabbeb867c4f57e8d' cweid='89' rank='12' abbrev='SECSQLIJDBC' category='SECURITY' priority='2' type='SQL_INJECTION_JDBC' instanceOccurrenceMax='0'><ShortMessage>Potential JDBC Injection</ShortMessage><LongMessage>This use of java/sql/Statement.executeQuery(Ljava/lang/String;)Ljava/sql/ResultSet; can be vulnerable to SQL injection (with JDBC)</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Ljava/sql/Connection;Ljava/lang/String;)Ljava/sql/ResultSet;' name='sqlInjection' primary='true'><SourceLine endBytecode='95' classname='fixtures.PlantedDefects' start='62' end='63' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.sqlInjection(Connection, String)</Message></Method><SourceLine endBytecode='14' classname='fixtures.PlantedDefects' start='63' end='63' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='14' primary='true'><Message>At PlantedDefects.java:[line 63]</Message></SourceLine><String role='Sink method' value='java/sql/Statement.executeQuery(Ljava/lang/String;)Ljava/sql/ResultSet;'><Message>Sink method java/sql/Statement.executeQuery(Ljava/lang/String;)Ljava/sql/ResultSet;</Message></String><String role='Sink parameter' value='0'><Message>Sink parameter 0</Message></String></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='9a0b209ae72691aa6661896788df0cfe' cweid='89' rank='10' abbrev='SQL' category='SECURITY' priority='1' type='SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE' instanceOccurrenceMax='0'><ShortMessage>Nonconstant string passed to execute or addBatch method on an SQL statement</ShortMessage><LongMessage>fixtures.PlantedDefects.sqlInjection(Connection, String) passes a nonconstant String to an execute or addBatch method on an SQL statement</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Method isStatic='false' classname='fixtures.PlantedDefects' signature='(Ljava/sql/Connection;Ljava/lang/String;)Ljava/sql/ResultSet;' name='sqlInjection' primary='true'><SourceLine endBytecode='7' classname='fixtures.PlantedDefects' start='62' end='63' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='0'></SourceLine><Message>In method fixtures.PlantedDefects.sqlInjection(Connection, String)</Message></Method><SourceLine endBytecode='14' classname='fixtures.PlantedDefects' start='63' end='63' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='14' primary='true'><Message>At PlantedDefects.java:[line 63]</Message></SourceLine></BugInstance><BugInstance instanceOccurrenceNum='0' instanceHash='9d0838b1c6a4d46f98c74829a8de5ca6' cweid='457' rank='12' abbrev='UwF' category='CORRECTNESS' priority='2' type='UWF_UNWRITTEN_FIELD' instanceOccurrenceMax='0'><ShortMessage>Unwritten field</ShortMessage><LongMessage>Unwritten field: fixtures.PlantedDefects.uninitialized</LongMessage><Class classname='fixtures.PlantedDefects' primary='true'><SourceLine classname='fixtures.PlantedDefects' start='21' end='103' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>At PlantedDefects.java:[lines 21-103]</Message></SourceLine><Message>In class fixtures.PlantedDefects</Message></Class><Field isStatic='false' classname='fixtures.PlantedDefects' signature='Ljava/lang/String;' name='uninitialized' primary='true'><SourceLine classname='fixtures.PlantedDefects' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java'><Message>In PlantedDefects.java</Message></SourceLine><Message>Field fixtures.PlantedDefects.uninitialized</Message></Field><SourceLine endBytecode='1' classname='fixtures.PlantedDefects' start='37' end='37' sourcepath='fixtures/PlantedDefects.java' sourcefile='PlantedDefects.java' startBytecode='1' primary='true'><Message>At PlantedDefects.java:[line 37]</Message></SourceLine></BugInstance><BugCategory category='BAD_PRACTICE'><Description>Bad practice</Description></BugCategory><BugCategory category='CORRECTNESS'><Description>Correctness</Description></BugCategory><BugCategory category='SECURITY'><Description>Security</Description></BugCategory><BugCategory category='STYLE'><Description>Dodgy code</Description></BugCategory><BugCategory category='EXPERIMENTAL'><Description>Experimental</Description></BugCategory><BugPattern cweid='89' abbrev='SECSQLIJDBC' category='SECURITY' type='SQL_INJECTION_JDBC'><ShortDescription>Potential JDBC Injection</ShortDescription><Details>
+            
+&lt;p&gt;
+The input values included in SQL queries need to be passed in safely.
+Bind variables in prepared statements can be used to easily mitigate the risk of SQL injection.
+&lt;/p&gt;
+
+&lt;p&gt;
+    &lt;b&gt;Vulnerable Code:&lt;/b&gt;&lt;br/&gt;
+    &lt;pre&gt;Connection conn = [...];
+Statement stmt = con.createStatement();
+ResultSet rs = stmt.executeQuery("update COFFEES set SALES = "+nbSales+" where COF_NAME = '"+coffeeName+"'");&lt;/pre&gt;
+&lt;/p&gt;
+&lt;p&gt;
+    &lt;b&gt;Solution:&lt;/b&gt;&lt;br/&gt;
+    &lt;pre&gt;Connection conn = [...];
+conn.prepareStatement("update COFFEES set SALES = ? where COF_NAME = ?");
+updateSales.setInt(1, nbSales);
+updateSales.setString(2, coffeeName);&lt;/pre&gt;
+&lt;/p&gt;
+&lt;br/&gt;
+
+&lt;b&gt;References (JDBC)&lt;/b&gt;&lt;br/&gt;
+&lt;a href="https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html"&gt;Oracle Documentation: The Java Tutorials &amp;gt; Prepared Statements&lt;/a&gt;&lt;br/&gt;
+&lt;b&gt;References (SQL injection)&lt;/b&gt;&lt;br/&gt;
+&lt;a href="http://projects.webappsec.org/w/page/13246963/SQL%20Injection"&gt;WASC-19: SQL Injection&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://capec.mitre.org/data/definitions/66.html"&gt;CAPEC-66: SQL Injection&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://cwe.mitre.org/data/definitions/89.html"&gt;CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://www.owasp.org/index.php/Top_10_2013-A1-Injection"&gt;OWASP: Top 10 2013-A1-Injection&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://www.owasp.org/index.php/SQL_Injection_Prevention_Cheat_Sheet"&gt;OWASP: SQL Injection Prevention Cheat Sheet&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://www.owasp.org/index.php/Query_Parameterization_Cheat_Sheet"&gt;OWASP: Query Parameterization Cheat Sheet&lt;/a&gt;&lt;br/&gt;
+&lt;/p&gt;
+
+        </Details></BugPattern><BugPattern abbrev='NP' category='STYLE' type='NP_LOAD_OF_KNOWN_NULL_VALUE'><ShortDescription>Load of known null value</ShortDescription><Details>
+
+  &lt;p&gt; The variable referenced at this point is known to be null due to an earlier
+   check against null. Although this is valid, it might be a mistake (perhaps you
+intended to refer to a different variable, or perhaps the earlier check to see if the
+variable is null should have been a check to see if it was non-null).
+&lt;/p&gt;
+
+    </Details></BugPattern><BugPattern cweid='457' abbrev='NP' category='CORRECTNESS' type='NP_UNWRITTEN_FIELD'><ShortDescription>Read of unwritten field</ShortDescription><Details>
+
+  &lt;p&gt; The program is dereferencing a field that does not seem to ever have a non-null value written to it.
+Unless the field is initialized via some mechanism not seen by the analysis,
+dereferencing this value will generate a null pointer exception.
+&lt;/p&gt;
+&lt;p&gt;See &lt;a href="https://cwe.mitre.org/data/definitions/457.html"&gt;CWE-457: Use of Uninitialized Variable&lt;/a&gt;.
+&lt;/p&gt;
+
+    </Details></BugPattern><BugPattern cweid='330' abbrev='SECPR' category='SECURITY' type='PREDICTABLE_RANDOM'><ShortDescription>Predictable pseudorandom number generator</ShortDescription><Details>
+            
+&lt;p&gt;The use of a predictable random value can lead to vulnerabilities when used in certain security critical contexts. For example, when the value is used as:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;a CSRF token: a predictable token can lead to a CSRF attack as an attacker will know the value of the token&lt;/li&gt;
+&lt;li&gt;a password reset token (sent by email): a predictable password token can lead to an account takeover, since an attacker will guess the URL of the "change password" form&lt;/li&gt;
+&lt;li&gt;any other secret value&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;
+A quick fix could be to replace the use of &lt;code&gt;java.util.Random&lt;/code&gt; with something stronger, such as &lt;code&gt;java.security.SecureRandom&lt;/code&gt;.
+&lt;/p&gt;
+&lt;p&gt;
+&lt;b&gt;Vulnerable Code:&lt;/b&gt;&lt;br/&gt;
+&lt;pre&gt;String generateSecretToken() {
+    Random r = new Random();
+    return Long.toHexString(r.nextLong());
+}&lt;/pre&gt;
+&lt;/p&gt;
+&lt;p&gt;
+&lt;b&gt;Solution:&lt;/b&gt;
+&lt;pre&gt;import org.apache.commons.codec.binary.Hex;
+
+String generateSecretToken() {
+    SecureRandom secRandom = new SecureRandom();
+
+    byte[] result = new byte[32];
+    secRandom.nextBytes(result);
+    return Hex.encodeHexString(result);
+}&lt;/pre&gt;
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;References&lt;/b&gt;&lt;br/&gt;
+&lt;a href="https://jazzy.id.au/2010/09/20/cracking_random_number_generators_part_1.html"&gt;Cracking Random Number Generators - Part 1 (https://jazzy.id.au)&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://www.securecoding.cert.org/confluence/display/java/MSC02-J.+Generate+strong+random+numbers"&gt;CERT: MSC02-J. Generate strong random numbers&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://cwe.mitre.org/data/definitions/330.html"&gt;CWE-330: Use of Insufficiently Random Values&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://blog.h3xstream.com/2014/12/predicting-struts-csrf-token-cve-2014.html"&gt;Predicting Struts CSRF Token (Example of real-life vulnerability and exploitation)&lt;/a&gt;
+&lt;/p&gt;
+
+        </Details></BugPattern><BugPattern cweid='502' abbrev='SECOBDES' category='SECURITY' type='OBJECT_DESERIALIZATION'><ShortDescription>Object deserialization is used in {1}</ShortDescription><Details>
+            
+&lt;p&gt;
+    Object deserialization of untrusted data can lead to remote code execution, if there is a class in classpath that allows
+    the trigger of malicious operation.
+&lt;/p&gt;
+&lt;p&gt;
+    Libraries developers tend to fix class that provided potential malicious trigger. There are still classes that are
+    known to trigger Denial of Service&lt;sup&gt;[1]&lt;/sup&gt;.
+&lt;/p&gt;
+&lt;p&gt;
+    Deserialization is a sensible operation that has a great history of vulnerabilities. The web application might
+    become vulnerable as soon as a new vulnerability is found in the Java Virtual Machine&lt;sup&gt;[2] [3]&lt;/sup&gt;.
+&lt;/p&gt;
+
+&lt;p&gt;
+&lt;b&gt;Code at risk:&lt;/b&gt;&lt;br/&gt;
+&lt;pre&gt;
+public UserData deserializeObject(InputStream receivedFile) throws IOException, ClassNotFoundException {
+
+    try (ObjectInputStream in = new ObjectInputStream(receivedFile)) {
+        return (UserData) in.readObject();
+    }
+}
+&lt;/pre&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+&lt;b&gt;Solutions:&lt;/b&gt;&lt;br/&gt;
+&lt;p&gt;
+Avoid deserializing object provided by remote users.
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;References&lt;/b&gt;&lt;br/&gt;
+&lt;a href="https://cwe.mitre.org/data/definitions/502.html"&gt;CWE-502: Deserialization of Untrusted Data&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://www.owasp.org/index.php/Deserialization_of_untrusted_data"&gt;Deserialization of untrusted data&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://www.oracle.com/technetwork/java/seccodeguide-139067.html#8"&gt;Serialization and Deserialization &lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://github.com/frohoff/ysoserial"&gt;A tool for generating payloads that exploit unsafe Java object deserialization&lt;/a&gt;&lt;br/&gt;
+[1] &lt;a href="https://gist.github.com/coekie/a27cc406fc9f3dc7a70d"&gt;Example of Denial of Service using the class &lt;code&gt;java.util.HashSet&lt;/code&gt;&lt;/a&gt;&lt;br/&gt;
+[2] &lt;a href="https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2015-2590"&gt;OpenJDK: Deserialization issue in ObjectInputStream.readSerialData() (CVE-2015-2590)&lt;/a&gt;&lt;br/&gt;
+[3] &lt;a href="https://www.rapid7.com/db/modules/exploit/multi/browser/java_calendar_deserialize"&gt;Rapid7: Sun Java Calendar Deserialization Privilege Escalation (CVE-2008-5353)&lt;/a&gt;
+&lt;/p&gt;
+
+        </Details></BugPattern><BugPattern abbrev='NP' category='CORRECTNESS' type='NP_ALWAYS_NULL'><ShortDescription>Null pointer dereference</ShortDescription><Details>
+
+&lt;p&gt; A null pointer is dereferenced here.&amp;nbsp; This will lead to a
+&lt;code&gt;NullPointerException&lt;/code&gt; when the code is executed.&lt;/p&gt;
+
+    </Details></BugPattern><BugPattern cweid='117' abbrev='SECCRLFLOG' category='SECURITY' type='CRLF_INJECTION_LOGS'><ShortDescription>Potential CRLF Injection for logs</ShortDescription><Details>
+            
+&lt;p&gt;
+    When data from an untrusted source is put into a logger and not neutralized correctly,
+    an attacker could forge log entries or include malicious content.
+    Inserted false entries could be used to skew statistics, distract the administrator
+    or even to implicate another party in the commission of a malicious act.
+    If the log file is processed automatically, the attacker can render the file unusable
+    by corrupting the format of the file or injecting unexpected characters.
+    An attacker may also inject code or other commands into the log file and take advantage
+    of a vulnerability in the log processing utility (e.g. command injection or XSS).
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;Code at risk:&lt;/b&gt;&lt;br/&gt;
+&lt;pre&gt;String val = request.getParameter("user");
+String metadata = request.getParameter("metadata");
+[...]
+if(authenticated) {
+    log.info("User " + val + " (" + metadata + ") was authenticated successfully");
+}
+else {
+    log.info("User " + val + " (" + metadata + ") was not authenticated");
+}
+&lt;/pre&gt;
+
+A malicious user could send the metadata parameter with the value: &lt;code&gt;"Firefox) was authenticated successfully\r\n[INFO] User bbb (Internet Explorer"&lt;/code&gt;.
+&lt;/p&gt;
+
+&lt;b&gt;Solution:&lt;/b&gt;&lt;br/&gt;
+&lt;p&gt;
+You can manually sanitize each parameter.
+&lt;pre&gt;
+log.info("User " + val.replaceAll("[\r\n]","") + " (" + userAgent.replaceAll("[\r\n]","") + ") was not authenticated");
+&lt;/pre&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+You can also configure your logger service to replace new line for all message events. Here is sample configuration for LogBack &lt;a href="https://logback.qos.ch/manual/layouts.html#replace"&gt;using the &lt;code&gt;replace&lt;/code&gt; function&lt;/a&gt;.
+&lt;pre&gt;
+&amp;lt;pattern&amp;gt;%-5level - %replace(%msg){'[\r\n]', ''}%n&amp;lt;/pattern&amp;gt;
+&lt;/pre&gt;
+&lt;/p&gt;
+
+&lt;p&gt;
+Finally, you can use a logger implementation that replace new line by spaces.
+The project &lt;a href="https://github.com/javabeanz/owasp-security-logging"&gt;OWASP Security Logging&lt;/a&gt; has an implementation for Logback and Log4j.
+&lt;/p&gt;
+
+&lt;br/&gt;
+&lt;p&gt;
+    &lt;b&gt;References&lt;/b&gt;&lt;br/&gt;
+    &lt;a href="https://cwe.mitre.org/data/definitions/117.html"&gt;CWE-117: Improper Output Neutralization for Logs&lt;/a&gt;&lt;br/&gt;
+    &lt;a href="https://cwe.mitre.org/data/definitions/93.html"&gt;CWE-93: Improper Neutralization of CRLF Sequences ('CRLF Injection')&lt;/a&gt;&lt;br/&gt;
+    &lt;a href="https://logback.qos.ch/manual/layouts.html#replace"&gt;CWE-93: Improper Neutralization of CRLF Sequences ('CRLF Injection')&lt;/a&gt;&lt;br/&gt;
+    &lt;a href="https://github.com/javabeanz/owasp-security-logging"&gt;OWASP Security Logging&lt;/a&gt;&lt;br/&gt;
+&lt;/p&gt;
+
+
+        </Details></BugPattern><BugPattern abbrev='DMI' category='BAD_PRACTICE' type='DMI_RANDOM_USED_ONLY_ONCE'><ShortDescription>Random object created and used only once</ShortDescription><Details>
+
+&lt;p&gt; This code creates a java.util.Random object, uses it to generate one random number, and then discards
+the Random object. This produces mediocre quality random numbers and is inefficient.
+If possible, rewrite the code so that the Random object is created once and saved, and each time a new random number
+is required invoke a method on the existing Random object to obtain it.
+&lt;/p&gt;
+
+&lt;p&gt;If it is important that the generated Random numbers not be guessable, you &lt;em&gt;must&lt;/em&gt; not create a new Random for each random
+number; the values are too easily guessable. You should strongly consider using a java.security.SecureRandom instead
+(and avoid allocating a new SecureRandom for each random number needed).
+&lt;/p&gt;
+
+    </Details></BugPattern><BugPattern abbrev='DMI' category='STYLE' type='DMI_HARDCODED_ABSOLUTE_FILENAME'><ShortDescription>Code contains a hard coded reference to an absolute pathname</ShortDescription><Details>
+
+&lt;p&gt;This code constructs a File object using a hard coded to an absolute pathname
+(e.g., &lt;code&gt;new File("/home/dannyc/workspace/j2ee/src/share/com/sun/enterprise/deployment");&lt;/code&gt;
+&lt;/p&gt;
+
+    </Details></BugPattern><BugPattern cweid='457' abbrev='UwF' category='CORRECTNESS' type='UWF_UNWRITTEN_FIELD'><ShortDescription>Unwritten field</ShortDescription><Details>
+
+  &lt;p&gt; This field is never written.&amp;nbsp; All reads of it will return the default
+value. Check for errors (should it have been initialized?), or remove it if it is useless.&lt;/p&gt;
+&lt;p&gt;See &lt;a href="https://cwe.mitre.org/data/definitions/457.html"&gt;CWE-457: Use of Uninitialized Variable&lt;/a&gt;.
+&lt;/p&gt;
+
+    </Details></BugPattern><BugPattern cweid='89' abbrev='SQL' category='SECURITY' type='SQL_NONCONSTANT_STRING_PASSED_TO_EXECUTE'><ShortDescription>Nonconstant string passed to execute or addBatch method on an SQL statement</ShortDescription><Details>
+
+  &lt;p&gt;The method invokes the execute or addBatch method on an SQL statement with a String that seems
+to be dynamically generated. Consider using
+a prepared statement instead. It is more efficient and less vulnerable to
+SQL injection attacks.
+&lt;/p&gt;
+&lt;p&gt;See &lt;a href="https://cwe.mitre.org/data/definitions/89.html"&gt;CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')&lt;/a&gt;.
+&lt;/p&gt;
+
+    </Details></BugPattern><BugPattern cweid='22' abbrev='SECPTI' category='SECURITY' type='PATH_TRAVERSAL_IN'><ShortDescription>Potential Path Traversal (file read)</ShortDescription><Details>
+            
+&lt;p&gt;A file is opened to read its content. The filename comes from an &lt;b&gt;input&lt;/b&gt; parameter.
+If an unfiltered parameter is passed to this file API, files from an arbitrary filesystem location could be read.&lt;/p&gt;
+&lt;p&gt;This rule identifies &lt;b&gt;potential&lt;/b&gt; path traversal vulnerabilities. In many cases, the constructed file path cannot be controlled
+by the user. If that is the case, the reported instance is a false positive.&lt;/p&gt;
+&lt;br/&gt;
+
+&lt;p&gt;
+    &lt;b&gt;Vulnerable Code:&lt;/b&gt;&lt;br/&gt;
+&lt;pre&gt;@GET
+@Path("/images/{image}")
+@Produces("images/*")
+public Response getImage(@javax.ws.rs.PathParam("image") String image) {
+    File file = new File("resources/images/", image); //Weak point
+
+    if (!file.exists()) {
+        return Response.status(Status.NOT_FOUND).build();
+    }
+
+    return Response.ok().entity(new FileInputStream(file)).build();
+}&lt;/pre&gt;
+&lt;/p&gt;
+&lt;br/&gt;
+
+&lt;p&gt;
+    &lt;b&gt;Solution:&lt;/b&gt;&lt;br/&gt;
+&lt;pre&gt;import org.apache.commons.io.FilenameUtils;
+
+@GET
+@Path("/images/{image}")
+@Produces("images/*")
+public Response getImage(@javax.ws.rs.PathParam("image") String image) {
+    File file = new File("resources/images/", FilenameUtils.getName(image)); //Fix
+
+    if (!file.exists()) {
+        return Response.status(Status.NOT_FOUND).build();
+    }
+
+    return Response.ok().entity(new FileInputStream(file)).build();
+}&lt;/pre&gt;
+&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+&lt;b&gt;References&lt;/b&gt;&lt;br/&gt;
+&lt;a href="http://projects.webappsec.org/w/page/13246952/Path%20Traversal"&gt;WASC: Path Traversal&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://www.owasp.org/index.php/Path_Traversal"&gt;OWASP: Path Traversal&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://capec.mitre.org/data/definitions/126.html"&gt;CAPEC-126: Path Traversal&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://cwe.mitre.org/data/definitions/22.html"&gt;CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')&lt;/a&gt;
+&lt;/p&gt;
+
+        </Details></BugPattern><BugPattern cweid='78' abbrev='SECCI' category='SECURITY' type='COMMAND_INJECTION'><ShortDescription>Potential Command Injection</ShortDescription><Details>
+            
+&lt;p&gt;The highlighted API is used to execute a system command. If unfiltered input is passed to this API, it can lead to arbitrary command execution.&lt;/p&gt;
+&lt;br/&gt;
+&lt;p&gt;
+    &lt;b&gt;Vulnerable Code:&lt;/b&gt;&lt;br/&gt;
+&lt;pre&gt;import java.lang.Runtime;
+
+Runtime r = Runtime.getRuntime();
+r.exec("/bin/sh -c some_tool" + input);&lt;/pre&gt;
+&lt;/p&gt;
+&lt;p&gt;
+&lt;b&gt;References&lt;/b&gt;&lt;br/&gt;
+&lt;a href="https://www.owasp.org/index.php/Command_Injection"&gt;OWASP: Command Injection&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://www.owasp.org/index.php/Top_10_2013-A1-Injection"&gt;OWASP: Top 10 2013-A1-Injection&lt;/a&gt;&lt;br/&gt;
+&lt;a href="https://cwe.mitre.org/data/definitions/78.html"&gt;CWE-78: Improper Neutralization of Special Elements used in an OS Command ('OS Command Injection')&lt;/a&gt;
+&lt;/p&gt;
+
+        </Details></BugPattern><BugPattern abbrev='OBL' category='EXPERIMENTAL' type='OBL_UNSATISFIED_OBLIGATION_EXCEPTION_EDGE'><ShortDescription>Method may fail to clean up stream or resource on checked exception</ShortDescription><Details>
+          
+          &lt;p&gt;
+          This method may fail to clean up (close, dispose of) a stream,
+          database object, or other
+          resource requiring an explicit cleanup operation.
+          &lt;/p&gt;
+
+          &lt;p&gt;
+          In general, if a method opens a stream or other resource,
+          the method should use a try/finally block to ensure that
+          the stream or resource is cleaned up before the method
+          returns.
+          &lt;/p&gt;
+
+          &lt;p&gt;
+          This bug pattern is essentially the same as the
+          OS_OPEN_STREAM and ODR_OPEN_DATABASE_RESOURCE
+          bug patterns, but is based on a different
+          (and hopefully better) static analysis technique.
+          We are interested is getting feedback about the
+          usefulness of this bug pattern.
+          For sending feedback, check:
+          &lt;/p&gt;
+          &lt;ul&gt;
+            &lt;li&gt;&lt;a href="https://github.com/spotbugs/spotbugs/blob/master/.github/CONTRIBUTING.md"&gt;contributing guideline&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="https://github.com/spotbugs/discuss/issues?q="&gt;mailinglist&lt;/a&gt;&lt;/li&gt;
+          &lt;/ul&gt;
+
+          &lt;p&gt;
+          In particular,
+          the false-positive suppression heuristics for this
+          bug pattern have not been extensively tuned, so
+          reports about false positives are helpful to us.
+          &lt;/p&gt;
+
+          &lt;p&gt;
+          See Weimer and Necula, &lt;i&gt;Finding and Preventing Run-Time Error Handling Mistakes&lt;/i&gt;
+          (&lt;a href="https://people.eecs.berkeley.edu/~necula/Papers/rte_oopsla04.pdf"&gt;PDF&lt;/a&gt;),
+          for a description of the analysis technique.
+          &lt;/p&gt;
+          
+      </Details></BugPattern><BugPattern cweid='459' abbrev='OS' category='BAD_PRACTICE' type='OS_OPEN_STREAM'><ShortDescription>Method may fail to close stream</ShortDescription><Details>
+
+&lt;p&gt; The method creates an IO stream object, does not assign it to any
+fields, pass it to other methods that might close it,
+or return it, and does not appear to close
+the stream on all paths out of the method.&amp;nbsp; This may result in
+a file descriptor leak.&amp;nbsp; It is generally a good
+idea to use a &lt;code&gt;finally&lt;/code&gt; block to ensure that streams are
+closed.&lt;/p&gt;
+&lt;p&gt;See &lt;a href="https://cwe.mitre.org/data/definitions/459.html"&gt;CWE-459: Incomplete Cleanup&lt;/a&gt;.
+&lt;/p&gt;
+
+    </Details></BugPattern><BugCode cweid='440' abbrev='DMI'><Description>Dubious method invocation</Description></BugCode><BugCode abbrev='SECPR'><Description>Predictable Pseudo Random Generator</Description></BugCode><BugCode cweid='476' abbrev='NP'><Description>Null pointer dereference</Description></BugCode><BugCode abbrev='SECOBDES'><Description>Object deserialization is used</Description></BugCode><BugCode abbrev='OS'><Description>Stream not closed on all paths</Description></BugCode><BugCode abbrev='SECCI'><Description>Command Injection</Description></BugCode><BugCode abbrev='SECCRLFLOG'><Description>CRLF Injection for logs</Description></BugCode><BugCode abbrev='UwF'><Description>Unwritten field</Description></BugCode><BugCode abbrev='OBL'><Description>Unsatisfied obligation to clean up stream or resource</Description></BugCode><BugCode abbrev='SECPTI'><Description>Potential Path Traversal (file read)</Description></BugCode><BugCode abbrev='SECSQLIJDBC'><Description>SQL Injection (JDBC)</Description></BugCode><BugCode abbrev='SQL'><Description>Potential SQL Problem</Description></BugCode><Errors missingClasses='0' errors='0'></Errors><FindBugsSummary num_packages='1' total_classes='0' priority_1='4' priority_2='9' priority_3='2' total_size='0' clock_seconds='3.06' referenced_classes='0' vm_version='17.0.17+8-LTS-360' total_bugs='15' java_version='17.0.17' gc_seconds='0.01' alloc_mbytes='1024.00' cpu_seconds='13.75' peak_mbytes='389.60' timestamp='Thu, 3 Dec 2026 15:12:13 +0800'><FileStats path='fixtures/PlantedDefects.java' size='0' bugHash='b2912e289e6516222cc7ae9800802442' bugCount='15'></FileStats><FindBugsProfile></FindBugsProfile></FindBugsSummary><ClassFeatures></ClassFeatures><History></History></BugCollection>

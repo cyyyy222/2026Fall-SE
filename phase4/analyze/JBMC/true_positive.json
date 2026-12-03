@@ -1,0 +1,44 @@
+[
+  {
+    "id": "JBMC-01",
+    "tool": "JBMC 6.11.0",
+    "CWE": "CWE-190",
+    "name": "Integer overflow in payDeadline near Long.MAX_VALUE",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/DomainRules.java",
+    "Line": "19",
+    "At": "Math.addExact(accepted, 15 * 60_000L)",
+    "status": "TP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "verification": "checkPayDeadlineOverflow 反例：accepted=9223372036853875808、close=9223372036853875809，触发 ArithmeticException；正常日期范围不可达。",
+    "category": "理论边界"
+  },
+  {
+    "id": "JBMC-02",
+    "tool": "JBMC 6.11.0",
+    "CWE": "CWE-190",
+    "name": "Integer overflow in promotionDeadline near Long.MAX_VALUE",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/DomainRules.java",
+    "Line": "23",
+    "At": "Math.addExact(offered, 12 * 3_600_000L)",
+    "status": "TP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "verification": "checkPromotionDeadlineOverflow 反例：offered=9223372036811575808、close=9223372036811575809，触发 ArithmeticException；正常日期范围不可达。",
+    "category": "理论边界"
+  },
+  {
+    "id": "JBMC-03",
+    "tool": "JBMC 6.11.0",
+    "CWE": "CWE-190",
+    "name": "Integer underflow in checkinOpen near Long.MIN_VALUE",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/DomainRules.java",
+    "Line": "32",
+    "At": "Math.subtractExact(start, 2 * 3_600_000L)",
+    "status": "TP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "verification": "checkCheckinOpenOverflow 反例：start=-9223372036854775808，触发 ArithmeticException；正常日期范围不可达。",
+    "category": "理论边界"
+  }
+]

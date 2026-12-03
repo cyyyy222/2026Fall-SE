@@ -1,5 +1,19 @@
 [
   {
+    "id": "LLM-03",
+    "tool": "DeepSeek V4.1 Flash 1017",
+    "CWE": "CWE-117",
+    "name": "Local recovery SMS log does not sanitize phone/password",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/LocalSmsDelivery.java",
+    "Line": "30-36",
+    "At": "LOG.info(... phone, username.replace(...), password, requestId)",
+    "status": "FP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "reason": "手机号请求字段使用 1[0-9]{10}，initialPassword 使用 [A-Za-z0-9]{8,72}，两者都不能携带 CR/LF；username 已经转义。",
+    "category": "DTO 输入校验保证"
+  },
+  {
     "id": "LLM-04",
     "tool": "DeepSeek V4.1 Flash 1017",
     "CWE": "CWE-476",

@@ -12,7 +12,7 @@
 | 工具 | 精读数量 | TP | FP | 本次误报率 | 主要发现 |
 | --- | ---: | ---: | ---: | ---: | --- |
 | SpotBugs + FindSecBugs | 5 | 2 | 3 | 60% | 死代码、未使用依赖；空指针和日志注入多为误报 |
-| 大模型（DeepSeek V4.1 Flash 1017） | 5 | 3 | 2 | 40% | 自注册强制改密、海报文件未清理、恢复日志转义不一致 |
+| 大模型（DeepSeek V4.1 Flash 1017） | 5 | 2 | 3 | 60% | 自注册强制改密、海报文件未清理；日志/空指针/字符串越界为误报 |
 | JBMC 6.11.0 | 5 | 3 | 2 | 40% | 3 个极端 long 溢出反例；2 个首次运行的工具/模型假反例 |
 
 ### SpotBugs 明细
@@ -22,8 +22,8 @@
 
 ### 大模型明细
 
-- TP：自注册账号被错误标记 `mustChangePassword=true`；替换/删除海报后旧文件未清理；本地恢复日志未转义手机号和临时密码。
-- FP：`ControlledFiles.imageType` 空指针（API `@NotNull` 保证）、`IdentityUseCases.mask` 字符串越界（手机号 `[0-9]{11}` 保证）。
+- TP：自注册账号被错误标记 `mustChangePassword=true`；替换/删除海报后旧文件未清理。
+- FP：本地恢复日志未转义（手机号/临时密码受 `1[0-9]{10}` 和 `[A-Za-z0-9]{8,72}` 约束）、`ControlledFiles.imageType` 空指针（API `@NotNull` 保证）、`IdentityUseCases.mask` 字符串越界（手机号 `[0-9]{11}` 保证）。
 
 ### JBMC 明细
 

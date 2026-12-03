@@ -16,7 +16,7 @@
   {
     "id": "SB-04",
     "tool": "SpotBugs 4.10.5.0 + FindSecBugs 1.14.0",
-    "CWE": "CWE-1068",
+    "CWE": "CWE-563",
     "name": "Unread field",
     "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/ReportingUseCases.java",
     "Line": "22, 29",

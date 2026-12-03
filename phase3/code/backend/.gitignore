@@ -5,3 +5,4 @@ target/
 application-local-private.yml
 data/
 *.log
+.cifuzz-corpus/

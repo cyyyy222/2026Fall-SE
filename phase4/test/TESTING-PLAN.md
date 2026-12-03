@@ -1,6 +1,6 @@
 # 实验四软件测试规划
 
-> 当前进度：单元测试已实现并运行，31 条全部通过，`DomainRules` 行覆盖率 100%；A 方式集成测试已实现并运行，报名-支付-出票-检票链路通过；详情见 `phase4/test/unit/README.md` 和 `phase4/test/integration/results.md`。模糊测试和 CI 仍为规划。
+> 当前进度：单元测试已实现并运行，31 条全部通过，`DomainRules` 行覆盖率 100%；A 方式集成测试已实现并运行，报名-支付-出票-检票链路通过；Jazzer 对 `DomainRules.csv` 的模糊测试已运行，约 1874 万次未发现崩溃。详情见 `phase4/test/unit/README.md`、`phase4/test/integration/results.md`、`phase4/test/fuzz/results.md`。CI 仍为规划。
 
 ## 1. 目标与边界
 

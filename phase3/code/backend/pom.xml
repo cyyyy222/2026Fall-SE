@@ -115,5 +115,37 @@
         </plugins>
       </build>
     </profile>
+    <profile>
+      <id>exp4-fuzz</id>
+      <dependencies>
+        <dependency>
+          <groupId>com.code-intelligence</groupId>
+          <artifactId>jazzer-junit</artifactId>
+          <version>0.30.0</version>
+          <scope>test</scope>
+        </dependency>
+      </dependencies>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <version>3.6.0</version>
+            <executions>
+              <execution>
+                <id>add-exp4-fuzz-test-source</id>
+                <phase>generate-test-sources</phase>
+                <goals><goal>add-test-source</goal></goals>
+                <configuration>
+                  <sources>
+                    <source>${project.basedir}/../../../phase4/test/fuzz/java</source>
+                  </sources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
   </profiles>
 </project>

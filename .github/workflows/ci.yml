@@ -1,0 +1,86 @@
+# 工作流名称：GitHub Actions 页面会显示这个名字
+name: Campus Ticketing CI
+
+# 触发条件：push 到 main、向 main 发 PR、也可以手动运行
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+# 只读权限即可
+permissions:
+  contents: read
+
+jobs:
+  # -------------------------
+  # 后端：JUnit 单元测试
+  # -------------------------
+  backend:
+    name: Backend tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # 所有 run 步骤默认在 backend 目录执行
+    defaults:
+      run:
+        working-directory: phase3/code/backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      # 项目把 Maven 本地仓库放在 backend/.m2，需要手动缓存
+      - name: Cache Maven repository
+        uses: actions/cache@v4
+        with:
+          path: phase3/code/backend/.m2
+          key: ${{ runner.os }}-m2-${{ hashFiles('phase3/code/backend/pom.xml') }}
+          restore-keys: |
+            ${{ runner.os }}-m2-
+
+      - name: Run backend unit tests
+        run: mvn -B test
+
+      # 可选：运行实验四新增的 DomainRules 边界测试
+      - name: Run experiment unit tests
+        run: mvn -B -Pexp4-unit -Dtest=DomainRulesBoundaryTest test
+
+  # -------------------------
+  # 前端：测试 + 类型检查/构建
+  # -------------------------
+  frontend:
+    name: Frontend tests and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    defaults:
+      run:
+        working-directory: phase3/code/frontend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: phase3/code/frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run frontend tests
+        run: npm test
+
+      - name: Build frontend
+        run: npm run build

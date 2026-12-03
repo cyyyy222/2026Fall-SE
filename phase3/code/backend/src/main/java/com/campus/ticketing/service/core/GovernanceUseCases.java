@@ -512,16 +512,6 @@ public class GovernanceUseCases {
       String kind,
       List<BehaviorFactEntity> facts,
       String reason,
-      long startsAt) {
-    return restrict(c, phone, kind, facts, reason, startsAt, null, null);
-  }
-
-  private RestrictionEntity restrict(
-      RequestContext c,
-      UUID phone,
-      String kind,
-      List<BehaviorFactEntity> facts,
-      String reason,
       long startsAt,
       String source,
       String sourceRef) {

@@ -29,15 +29,15 @@ Set-Location D:\2026Fall-SE\phase3\code\backend
 INFO: Instrumented com.campus.ticketing.exp4.CsvFuzzTest
 INFO: Instrumented com.campus.ticketing.service.core.DomainRules
 INFO: seed corpus: files: 11 min: 1b max: 17b total: 107b
-#18749032 DONE   cov: 9 ft: 9 corp: 3/13b lim: 4096 exec/s: 604807 rss: 1484Mb
-Done 18749032 runs in 31 second(s)
+#18352660 DONE   cov: 9 ft: 9 corp: 3/13b lim: 4096 exec/s: 592021 rss: 1414Mb
+Done 18352660 runs in 31 second(s)
 [INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0
 [INFO] BUILD SUCCESS
 ```
 
 ## 结果
 
-- 执行次数：**18,749,032 次**
+- 执行次数：**18,352,660 次**
 - 运行时长：**约 31 秒**
 - 发现崩溃：**0 个**
 - 断言失败：**0 个**
@@ -52,11 +52,11 @@ phase4/test/fuzz/results/com.campus.ticketing.exp4.CsvFuzzTest.txt
 phase4/test/fuzz/results/TEST-com.campus.ticketing.exp4.CsvFuzzTest.xml
 ```
 
-说明：JUnit 的 12 条包含初始种子/回归执行，模糊测试主体是 Jazzer 的 1874 万次变异执行。
+说明：JUnit 的 12 条包含初始种子/回归执行，模糊测试主体是 Jazzer 的约 1835 万次变异执行。
 
 ## 结论
 
-- `DomainRules.csv` 在本次 30 秒、约 1874 万次输入下未发现崩溃或断言失败；
+- `DomainRules.csv` 在本次 30 秒、约 1835 万次输入下未发现崩溃或断言失败；
 - 输出始终满足“整体被双引号包裹”的不变量；
 - 未发现新的 CSV 转义缺陷；
 - 该结果不能证明方法绝对无缺陷，只说明本次目标、语料和时间范围内未发现问题。

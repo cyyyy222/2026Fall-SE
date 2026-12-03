@@ -88,20 +88,28 @@ Tests run: 31, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
 
-同时回归了原有后端测试：
+修复后新增海报清理回归测试：
 
 ```text
-mvn -B test
-Tests run: 66, Failures: 0, Errors: 0, Skipped: 0
+phase4/test/unit/java/com/campus/ticketing/exp4/FileUseCasesPosterCleanupTest.java
+```
+
+执行完整实验测试集：
+
+```text
+mvn -B clean test -Pexp4-unit
+Tests run: 98, Failures: 0, Errors: 0, Skipped: 0
 BUILD SUCCESS
 ```
+
+其中 66 条为原有后端测试，31 条为 `DomainRules` 边界测试，1 条为海报清理回归测试。
 
 JaCoCo 对 `DomainRules` 的统计：
 
 | 指标 | 覆盖/总数 | 覆盖率 |
 | --- | ---: | ---: |
-| 指令覆盖 | 349 / 361 | 96.7% |
-| 分支覆盖 | 73 / 92 | 79.3% |
+| 指令覆盖 | 354 / 361 | 98.1% |
+| 分支覆盖 | 76 / 92 | 82.6% |
 | 行覆盖 | 59 / 59 | 100.0% |
 | 方法覆盖 | 9 / 9 | 100.0% |
 
@@ -127,6 +135,6 @@ JaCoCo 对 `DomainRules` 的统计：
 
 ## 7. 备注
 
-- 本次没有修复业务缺陷，只新增测试与测试配置；
+- 修复阶段新增了海报清理回归测试；`DomainRules` 测试仍为 31 条；
 - `exp4-unit` 和 `coverage` 相关插件只在显式 profile 下启用，不影响默认构建；
 - `extracted/` 中的测试快照不参与编译，避免重复类。

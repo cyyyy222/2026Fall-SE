@@ -19,14 +19,12 @@ import org.springframework.stereotype.Service;
 public class ReportingUseCases {
   private final BusinessSupport b;
   private final OrderUseCases orders;
-  private final DurableWorkflows workflows;
   private final ControlledFiles files;
 
   public ReportingUseCases(
-      BusinessSupport b, OrderUseCases orders, DurableWorkflows workflows, ControlledFiles files) {
+      BusinessSupport b, OrderUseCases orders, ControlledFiles files) {
     this.b = b;
     this.orders = orders;
-    this.workflows = workflows;
     this.files = files;
   }
 

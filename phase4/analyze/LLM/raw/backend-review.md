@@ -4,7 +4,7 @@
 日期：2026-12-03
 范围：后端认证、账号、文件、日志、DTO 校验
 
-## 候选 1：自注册账号被错误标记为必须改密
+## 候选 1：自注册账号强制改密（人工复核为误报）
 
 - 类型：业务逻辑 / 状态标记
 - 文件：`phase3/code/backend/src/main/java/com/campus/ticketing/service/core/IdentityUseCases.java`
@@ -20,9 +20,9 @@ new UserEntity(
     ...);
 ```
 
-- 分析：`register` 对自助注册的 PARTICIPANT/ORGANIZER 也写入 `mustChangePassword=true`。之后登录时 `identity()` 会返回 `ForcePasswordUser`，用户必须先改密才能正常使用。管理员/临时密码场景需要强制改密，但自助注册用户是自己设置密码的，AUTH-03 也没有要求注册后强制改密。
+- 分析：初看第 190 行的 `true` 像是 `mustChangePassword`，但人工对照 `UserEntity` 字段顺序后确认：第 10 个参数是 `enabled=true`，第 11 个参数是 `mustChangePassword=false`。自助注册账号没有被强制改密，这是模型误读构造器参数顺序造成的误报。
 - 置信度：高
-- 判定：真实缺陷
+- 判定：误报（模型误读构造器参数顺序）
 
 ## 候选 2：替换或删除海报后旧文件未清理
 
@@ -74,5 +74,5 @@ LOG.info(
 ## 结论
 
 5 条候选中：
-- 真实缺陷：候选 1、2
-- 误报：候选 3、4、5
+- 真实缺陷：候选 2
+- 误报：候选 1、3、4、5

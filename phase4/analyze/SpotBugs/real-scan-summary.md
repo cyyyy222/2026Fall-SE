@@ -15,6 +15,8 @@
 | Priority 3（低） | 142 |
 | 合计 | 313 |
 
+修复 3 个缺陷后复扫为 **310 条**：`UPM_UNCALLED_PRIVATE_METHOD` 从 1 降到 0，`URF_UNREAD_FIELD` 从 25 降到 24。
+
 ## 按规则统计
 
 | 规则 | 数量 | 备注 |
@@ -36,8 +38,8 @@
 | --- | --- | --- |
 | `NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE` | `ControlledFiles.store` 第 70～71 行 | 倾向 FP，受控 key 保证父目录非空 |
 | `NP_NULL_ON_SOME_PATH_FROM_RETURN_VALUE` | `SystemStatusServiceImpl.health` 第 34 行 | 倾向 FP，Spring 已初始化连接工厂 |
-| `UPM_UNCALLED_PRIVATE_METHOD` | `GovernanceUseCases.restrict` 第 516 行 | 倾向 TP，死代码 |
-| `URF_UNREAD_FIELD` | `ReportingUseCases.workflows` 第 22/29 行 | 倾向 TP，注入但未使用 |
+| `UPM_UNCALLED_PRIVATE_METHOD` | `GovernanceUseCases.restrict` 第 516 行 | TP，已删除死代码 |
+| `URF_UNREAD_FIELD` | `ReportingUseCases.workflows` 第 22/29 行 | TP，已删除未使用依赖 |
 | `CRLF_INJECTION_LOGS` | `PhoneCodeUseCases.issue` 第 109 行 | 需确认手机号是否已严格校验 |
 | `CRLF_INJECTION_LOGS` | `LocalSmsDelivery.recovery` 第 30 行 | 需确认手机号/临时密码是否受控 |
 

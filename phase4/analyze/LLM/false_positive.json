@@ -1,5 +1,19 @@
 [
   {
+    "id": "LLM-01",
+    "tool": "DeepSeek V4.1 Flash 1017",
+    "CWE": "CWE-840",
+    "name": "Self-registered account incorrectly forced to change password",
+    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/IdentityUseCases.java",
+    "Line": "190-191",
+    "At": "new UserEntity(..., enabled=true, mustChangePassword=false, ...)",
+    "status": "FP",
+    "severity": "LOW",
+    "confidence": "HIGH",
+    "reason": "人工复核 UserEntity 字段顺序后确认：第 10 个参数 enabled=true，第 11 个参数 mustChangePassword=false。模型误把 enabled 当成 mustChangePassword。",
+    "category": "模型误读构造器参数顺序"
+  },
+  {
     "id": "LLM-03",
     "tool": "DeepSeek V4.1 Flash 1017",
     "CWE": "CWE-117",

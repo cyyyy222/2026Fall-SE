@@ -27,6 +27,7 @@ Set-Location D:\2026Fall-SE\phase3\code\backend
 
 ```text
 Tests run: 1, Failures: 0, Errors: 0, Skipped: 0
+Time elapsed: 8.397 s
 BUILD SUCCESS
 ```
 

@@ -12,7 +12,7 @@ public final class DomainRules {
   private DomainRules() {}
 
   public static boolean overlaps(long a, long b, long c, long d) {
-<span class="pc bpc" id="L15" title="1 of 4 branches missed.">    return a &lt; d &amp;&amp; c &lt; b;</span>
+<span class="fc bfc" id="L15" title="All 4 branches covered.">    return a &lt; d &amp;&amp; c &lt; b;</span>
   }
 
   public static long payDeadline(long accepted, long close) {
@@ -53,8 +53,8 @@ public final class DomainRules {
 <span class="fc" id="L53">      valid(</span>
 <span class="fc bfc" id="L54" title="All 2 branches covered.">          draft.name() != null</span>
 <span class="fc bfc" id="L55" title="All 2 branches covered.">              &amp;&amp; (draft.categoryId() != null</span>
-<span class="pc bpc" id="L56" title="1 of 2 branches missed.">                  || (draft.proposedCategoryName() != null</span>
-<span class="pc bnc" id="L57" title="All 2 branches missed.">                      &amp;&amp; !trim(draft.proposedCategoryName()).isEmpty()))</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">                  || (draft.proposedCategoryName() != null</span>
+<span class="pc bpc" id="L57" title="1 of 2 branches missed.">                      &amp;&amp; !trim(draft.proposedCategoryName()).isEmpty()))</span>
 <span class="fc bfc" id="L58" title="All 2 branches covered.">              &amp;&amp; !draft.sessions().isEmpty(),</span>
           &quot;活动信息未完整填写&quot;);
     }

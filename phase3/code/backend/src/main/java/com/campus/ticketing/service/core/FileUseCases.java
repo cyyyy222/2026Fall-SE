@@ -41,6 +41,7 @@ public class FileUseCases {
                   () -> {
                     var e = b.need(EventEntity.class, eventId, true);
                     editable(e, r.expectedVersion());
+                    UUID oldPoster = e.posterFileId();
                     String mime = files.imageType(r.bytes());
                     var file = files.store(c.actor().userId(), "POSTER", r.bytes(), mime);
                     b.db().insert(file);
@@ -54,6 +55,7 @@ public class FileUseCases {
                                 e.version() + 1,
                                 "updatedAtMs",
                                 b.now()));
+                    cleanupPoster(oldPoster);
                     return eventId;
                   });
           return ok(x.mutation());
@@ -66,6 +68,22 @@ public class FileUseCases {
         e.status().equals("DRAFT") || e.status().equals("PUBLISHED") && b.effectiveEnd(e) == null,
         "STATE_CONFLICT",
         "当前活动不可编辑海报");
+  }
+
+  /** 旧海报在新记录提交后再删除；删除失败不回滚已经完成的海报替换。 */
+  private void cleanupPoster(UUID fileId) {
+    if (fileId == null) return;
+    var old = b.db().get(StoredFileEntity.class, fileId, false).orElse(null);
+    if (old == null || old.deletedAtMs() != null) return;
+    b.db().save(copy(old, "deletedAtMs", b.now()));
+    b.afterCommit(
+        () -> {
+          try {
+            files.delete(old);
+          } catch (RuntimeException ignored) {
+            // 文件已标记删除；物理清理失败不应影响已提交的业务结果。
+          }
+        });
   }
 
   public UseCaseResult<Mutation<Views.EventManage>> removePoster(
@@ -85,6 +103,7 @@ public class FileUseCases {
                   () -> {
                     var e = b.need(EventEntity.class, eventId, true);
                     editable(e, q.expectedVersion());
+                    UUID oldPoster = e.posterFileId();
                     b.db()
                         .save(
                             copy(
@@ -95,6 +114,7 @@ public class FileUseCases {
                                 e.version() + 1,
                                 "updatedAtMs",
                                 b.now()));
+                    cleanupPoster(oldPoster);
                     return eventId;
                   });
           return ok(x.mutation());

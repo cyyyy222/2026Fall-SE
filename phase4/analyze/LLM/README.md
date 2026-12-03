@@ -14,21 +14,22 @@
 
 | 编号 | 类型 | 判定 |
 | --- | --- | --- |
-| LLM-01 | 自注册账号被错误强制改密 | TP |
+| LLM-01 | 自注册账号被错误强制改密 | FP |
 | LLM-02 | 替换/删除海报后旧文件未清理 | TP |
 | LLM-03 | 本地恢复日志未转义手机号/临时密码 | FP |
 | LLM-04 | `imageType` 可能空指针 | FP |
 | LLM-05 | `mask` 可能字符串越界 | FP |
 
-- TP：2
-- FP：3
-- 误报率（按本次抽样）：`FP / (TP + FP) = 3 / 5 = 60%`
+- TP：1
+- FP：4
+- 误报率（按本次抽样）：`FP / (TP + FP) = 4 / 5 = 80%`
 
 ## 误报原因
 
 - 模型只看到被审查的 service，没有同时看到 Controller 的 `@NotNull` 和 `@Valid` 约束；
 - 模型没有完整追踪 `MultipartFile.getBytes()` 和手机号 `@Pattern` 的输入保证；
-- 对“可能为空/可能越界”采取了偏保守的报告策略。
+- 对“可能为空/可能越界”采取了偏保守的报告策略；
+- 模型误读了 `UserEntity` 构造器的参数顺序，把 `enabled=true` 当成 `mustChangePassword=true`。
 
 ## 对模型的评价
 

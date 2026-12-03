@@ -1,19 +1,5 @@
 [
   {
-    "id": "LLM-01",
-    "tool": "DeepSeek V4.1 Flash 1017",
-    "CWE": "CWE-840",
-    "name": "Self-registered account incorrectly forced to change password",
-    "File": "phase3/code/backend/src/main/java/com/campus/ticketing/service/core/IdentityUseCases.java",
-    "Line": "190",
-    "At": "new UserEntity(..., true, true, null, ...)",
-    "status": "TP",
-    "severity": "MEDIUM",
-    "confidence": "HIGH",
-    "verification": "register() 对自助注册的 PARTICIPANT/ORGANIZER 写入 mustChangePassword=true；登录后 identity() 返回 ForcePasswordUser。AUTH-03 只要求注册不自动登录，没有要求自注册用户强制改密。",
-    "fix_suggestion": "仅管理员创建/临时密码重置时设置 mustChangePassword=true；自注册设置为 false。"
-  },
-  {
     "id": "LLM-02",
     "tool": "DeepSeek V4.1 Flash 1017",
     "CWE": "CWE-459",
@@ -22,6 +8,7 @@
     "Line": "42-57, 86-98",
     "At": "files.store(...) / posterFileId = null",
     "status": "TP",
+    "fixed": true,
     "severity": "LOW",
     "confidence": "MEDIUM",
     "verification": "replacePoster() 写入新文件并修改 posterFileId，但没有删除旧 posterFileId 对应文件；removePoster() 只置空，也没有调用 ControlledFiles.delete()。",

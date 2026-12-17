@@ -37,6 +37,22 @@
 - `checkins` 只有 1 条；
 - 重复检票返回 `replayed=true`，不新增记录。
 
+### 2.1 模块覆盖（要求至少 5 个）
+
+本组集成测试实际经过以下相关模块：
+
+| 序号 | 模块 | 本测试中的入口/作用 |
+| ---: | --- | --- |
+| 1 | Web/Controller | `AuthController`、`RegistrationController`、`PaymentController`、`CheckerController` |
+| 2 | Security/CSRF | `SecurityConfig`、`SessionAuthenticationFilter`、`CookieCsrfTokenRepository` |
+| 3 | 认证与账号 | `AuthServiceImpl`、`IdentityUseCases`、`RateLimitService` |
+| 4 | 报名、订单与支付 | `OrderUseCases`、`PaymentSimulator` |
+| 5 | 检票 | `CheckInUseCases` |
+| 6 | 持久化 | `RecordStore` / `JdbcRecordStore` / `JdbcAccess` |
+| 7 | 外部存储 | 真实 MySQL、Redis |
+
+因此满足“一组集成测试包含至少 5 个模块”的要求。
+
 ## 3. 测试数据
 
 测试在 `@BeforeAll` 中自行创建，不依赖演示账号或用户数据：

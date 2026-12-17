@@ -1,0 +1,16 @@
+{
+  "arch": "linux/amd64",
+  "bases": {
+    "docker.io/coursejudge/cc:debian13": "sha256:5721aba3684bf50657fda904a46af05f06a80d1b9bbca6d20f2d3c85dd253267",
+    "docker.io/coursejudge/maven:java21": "sha256:1eaf2d3e6df4e25667f84e9be2485beae5af662358ae2ffd2f498cf400157279",
+    "docker.io/library/debian:trixie-slim": "sha256:ab3b3c8c5159eebfca4376430132d53c4d425f869c765ecbe47177a030da575d",
+    "docker.io/library/eclipse-temurin:21-jre": "sha256:aefbdc418c9bc16e06e91394d74dfd3bb2084a59b9e6c0f4e2a87beff5d5cc0e",
+    "docker.io/library/maven:3.9-eclipse-temurin-21": "sha256:80034909d9a9f0b89d3d2c583f07f3b7650309bc4e6b886ad5b860b9e1bfa439",
+    "docker.io/library/node:22-trixie-slim": "sha256:9ae0ccefe9959b44ae8325ba2099ec77d670e8edfce3770d364d425fc1df7d87",
+    "docker.io/library/python:3.11-slim": "sha256:807598ca5fc229ee3c3df79960185d05138befcd43ebc337d0a0ac3d19612285",
+    "docker.io/library/python:3.12-slim": "sha256:4a68d3169325c47e1bafbb86425220f03fbdff6f079a419e8d39407183288217",
+    "docker.io/library/python:3.13-slim": "sha256:e123d49d13f666b842ae2b925bf30703910481c67c89edc0a6b42e09d2b2168d",
+    "docker.io/library/python:3.14-slim": "sha256:080b4f1282edb604b21e61dfca35d1d215ed6cd1c17de27ccfc34e6fadc4ee49",
+    "docker.io/library/rust:1-slim-trixie": "sha256:6a8589f7477584a6dc4e8a573a3469fd8ce973e6c8124089da5bf37820d1c780"
+  }
+}

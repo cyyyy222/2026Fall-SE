@@ -38,6 +38,21 @@ phase4/test/integration/results/com.campus.ticketing.exp4.PurchaseFlowIntegratio
 phase4/test/integration/results/TEST-com.campus.ticketing.exp4.PurchaseFlowIntegrationTest.xml
 ```
 
+## 模块覆盖
+
+本组集成测试覆盖 6 个代码模块和 2 个外部存储：
+
+1. Web/Controller；
+2. Security/CSRF；
+3. 认证与账号；
+4. 报名、订单与支付；
+5. 检票；
+6. 持久化/DAO；
+7. MySQL；
+8. Redis。
+
+满足“一组集成测试至少包含 5 个模块”的新要求。
+
 ## 测试步骤与断言
 
 | 步骤 | 操作 | 预期 | 实际 |
